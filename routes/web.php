@@ -7,7 +7,7 @@ Route::get('/', function () {
 });
 Route::get('/dg', function () {
     return view('dg');
-})->name ('dg');
+});
 Route::get('/about', function () {
     return view('about');
-})->name ('about');
+});

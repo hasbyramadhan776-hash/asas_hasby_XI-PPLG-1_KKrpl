@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<style>
-* {
+    <title>Data Guru PPLG - SMKN 4 Tasikmalaya</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -21,13 +22,14 @@
             flex-direction: column;
         }
 
-        /* Top Navbar */
+        /* Navbar */
         .navbar {
             background-color: #1c2419;
             padding: 16px 48px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 24px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
 
@@ -35,6 +37,27 @@
             display: flex;
             align-items: center;
             text-decoration: none;
+        }
+
+        .search-box {
+            flex: 0 1 220px;
+            background-color: #ead7b1;
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 13px;
+            color: #6b6557;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 13px;
+            color: #1e241b;
         }
 
         .nav-links {
@@ -61,7 +84,7 @@
             border-bottom: 2px solid #ffffff;
         }
 
-        /* Main Green Container */
+        /* Main Container */
         .main-wrapper {
             padding: 28px 32px;
             flex: 1;
@@ -78,84 +101,7 @@
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
         }
 
-        /* Hero Banner Card */
-        .hero-card {
-            background-color: #ead7b1;
-            border-radius: 14px;
-            padding: 36px 48px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 48px;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
-            position: relative;
-        }
-
-        .hero-logo {
-            flex: 0 0 260px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .hero-text {
-            font-size: 16.5px;
-            line-height: 1.55;
-            color: #1f1d18;
-            margin-bottom: 24px;
-        }
-
-        .hero-text strong {
-            font-weight: 700;
-        }
-
-        .btn-wrapper {
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .btn-selengkapnya {
-            background-color: #84a55a;
-            color: #1a2412;
-            font-weight: 700;
-            font-size: 14px;
-            padding: 10px 20px;
-            border-radius: 25px;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-            transition: transform 0.2s ease, background-color 0.2s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-selengkapnya:hover {
-            background-color: #76964e;
-            transform: translateY(-2px);
-        }
-
-        .arrow-circle {
-            width: 22px;
-            height: 22px;
-            border: 1.8px solid #1a2412;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        /* Section Title Pill */
-        .section-badge {
+        .page-title {
             display: inline-block;
             background-color: #ead7b1;
             color: #1f1d18;
@@ -163,22 +109,21 @@
             font-size: 17px;
             padding: 8px 24px;
             border-radius: 20px;
-            margin-top: 38px;
             margin-bottom: 28px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
         }
 
-        /* 3-Column Cards Grid */
-        .cards-grid {
+        /* Grid Guru */
+        .teachers-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 36px;
         }
 
-        .info-card {
+        .teacher-card {
             background-color: #ead7b1;
             border-radius: 14px;
-            padding: 24px 22px 30px 22px;
+            padding: 24px 22px 28px 22px;
             box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
             display: flex;
             flex-direction: column;
@@ -187,11 +132,11 @@
             transition: transform 0.2s ease;
         }
 
-        .info-card:hover {
+        .teacher-card:hover {
             transform: translateY(-4px);
         }
 
-        .card-img-box {
+        .teacher-img-box {
             width: 100%;
             height: 155px;
             border-radius: 10px;
@@ -201,41 +146,57 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.12);
         }
 
-        .card-img-box img {
+        .teacher-img-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
 
-        .card-desc {
-            font-size: 12px;
-            line-height: 1.55;
+        .teacher-name {
+            font-size: 15px;
+            font-weight: 700;
             color: #1f1d18;
-            font-weight: 500;
+        }
+
+        .teacher-subject {
+            font-size: 12px;
+            color: #4a4537;
+            margin-top: 4px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1c2419;
+            color: #d4dcd1;
+            text-align: center;
+            padding: 16px;
+            font-size: 13px;
         }
 
         /* Responsive */
         @media (max-width: 900px) {
-            .hero-card {
-                flex-direction: column;
-                text-align: center;
-                padding: 28px 24px;
-            }
-            .btn-wrapper {
-                justify-content: center;
-            }
-            .cards-grid {
-                grid-template-columns: 1fr;
-            }
             .navbar {
+                flex-direction: column;
                 padding: 16px 24px;
             }
+            .teachers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
-</style>
+
+        @media (max-width: 600px) {
+            .teachers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
 <body>
+
+    <!-- Navbar -->
     <nav class="navbar">
-        <a href="#" class="logo-container" aria-label="Logo PPLG">
+        <a href="index.html" class="logo-container" aria-label="Logo PPLG">
             <svg width="36" height="40" viewBox="0 0 120 135" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="navGrad1" x1="0" y1="0" x2="40" y2="130" gradientUnits="userSpaceOnUse">
@@ -251,85 +212,83 @@
                 <circle cx="82" cy="48" r="32" fill="url(#navGrad2)"/>
             </svg>
         </a>
+
+        <div class="search-box">
+            <span>&#128269;</span>
+            <input type="text" placeholder="Pencarian...">
+        </div>
+
         <ul class="nav-links">
-            <li><a href="/" >Dashboard</a></li>
+            <li><a href="/">Dashboard</a></li>
             <li><a href="/dg" class="active">Data Guru</a></li>
             <li><a href="/about">About</a></li>
         </ul>
     </nav>
-    <div class="main-wrapper" id="data-guru">
+
+    <!-- Main Container -->
+    <div class="main-wrapper">
         <main class="green-board">
 
-            <!-- Hero Card -->
-            
+            <span class="page-title">Data Guru :</span>
 
-            <!-- 3 Cards Grid -->
-            <section class="cards-grid">
-                <!-- Card 1 -->
-                <article class="info-card">
-                    <div class="card-img-box">
-                        <!-- Ganti src dengan lokasi file foto Lab RPL Anda -->
-                        <img src="guruu.jpg" alt="">
+            <section class="teachers-grid">
+                <article class="teacher-card">
+                    <div class="teacher-img-box">
+                        <!-- Ganti src dengan foto guru -->
+                        <img src="{{ asset('images/guruu.jpg') }}" alt="" width="200">
                     </div>
-                    <p class="card-desc">
-                        Pak Adi
-                    </p>
+                    <p class="teacher-name">Pak Adi</p>
+                    <p class="teacher-subject">Guru html</p>
                 </article>
 
-                <!-- Card 2 -->
-                <article class="info-card">
-                    <div class="card-img-box">
-                        <!-- Ganti src dengan lokasi file foto Guru PPLG Anda -->
-                        <img src="guruu.jpg" alt="">
+                <article class="teacher-card">
+                    <div class="teacher-img-box">
+                        <img src="{{ asset('images/guruu.jpg') }}" alt="" width="200">
                     </div>
-                    <p class="card-desc">
-                        Pak Andi
-                    </p>
+                    <p class="teacher-name">Pak Andi</p>
+                    <p class="teacher-subject">Guru KK</p>
                 </article>
 
-                <!-- Card 3 -->
-                <article class="info-card">
-                    <div class="card-img-box">
-                        <!-- Ganti src dengan lokasi file foto Sekolah/Siswa Anda -->
-                        <img src="guruu.jpg" alt="">
+                <article class="teacher-card">
+                    <div class="teacher-img-box">
+                        <img src="{{ asset('images/guruu.jpg') }}" alt="" width="200">
                     </div>
-                    <p class="card-desc">
-                       Pak Bintang
-                    </p>
+                    <p class="teacher-name">Pak Bintang</p>
+                    <p class="teacher-subject">Guru Laravel</p>
                 </article>
 
-                <article class="info-card">
-                    <div class="card-img-box">
-                        <!-- Ganti src dengan lokasi file foto Sekolah/Siswa Anda -->
-                        <img src="guruu.jpg" alt="">
+                <article class="teacher-card">
+                    <div class="teacher-img-box">
+                        <img src="{{ asset('images/guruu.jpg') }}" alt="" width="200">
                     </div>
-                    <p class="card-desc">
-                       Pak Deni
-                    </p>
+                    <p class="teacher-name">Pak Deni</p>
+                    <p class="teacher-subject">Guru Database</p>
                 </article>
 
-                <article class="info-card">
-                    <div class="card-img-box">
-                        <!-- Ganti src dengan lokasi file foto Sekolah/Siswa Anda -->
-                        <img src="guruu.jpg" alt="">
+                <article class="teacher-card">
+                    <div class="teacher-img-box">
+                        <img src="{{ asset('images/guruu.jpg') }}" alt="" width="200">
                     </div>
-                    <p class="card-desc">
-                       Bu Suminar
-                    </p>
+                    <p class="teacher-name">Bu Lisye</p>
+                    <p class="teacher-subject">Guru Mapel Pilihan</p>
                 </article>
 
-                <article class="info-card">
-                    <div class="card-img-box">
-                        <!-- Ganti src dengan lokasi file foto Sekolah/Siswa Anda -->
-                        <img src="guruu.jpg" alt="">
+                <article class="teacher-card">
+                    <div class="teacher-img-box">
+                        <img src="{{ asset('images/guruu.jpg') }}" alt="" width="200">
                     </div>
-                    <p class="card-desc">
-                       Bu Lisye
-                    </p>
+                    <p class="teacher-name">Bu Suminar</p>
+                    <p class="teacher-subject">Guru BRD</p>
                 </article>
             </section>
 
         </main>
     </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 PPLG XI - SMKN 4 Tasikmalaya. All rights reserved.</p>
+    </footer>
+
 </body>
 </html>

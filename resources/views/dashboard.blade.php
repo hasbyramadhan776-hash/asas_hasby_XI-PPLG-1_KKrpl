@@ -233,6 +233,14 @@
                 padding: 16px 24px;
             }
         }
+         /* Footer */
+        .footer {
+            background-color: #1c2419;
+            color: #d4dcd1;
+            text-align: center;
+            padding: 16px;
+            font-size: 13px;
+        }
     </style>
 </head>
 <body>
@@ -310,10 +318,10 @@
                 <article class="info-card">
                     <div class="card-img-box">
                         <!-- Ganti src dengan lokasi file foto Lab RPL Anda -->
-                        <img src="fto pl.jpg" alt="">
+                        <img src="{{ asset('images/fto pl.jpg') }}" alt="" width="200">
                     </div>
                     <p class="card-desc">
-                        Laboratorium RPL (Pengembangan Perangkat Lunak dan Gim) di SMKN 4 Tasikmalaya merupakan fasilitas praktik bagi siswa jurusan PPLG yang dilengkapi komputer dengan spesifikasi tinggi untuk pemrograman, desain UI/UX, serta pengembangan aplikasi maupun game (Lab 1 - Lab 3).
+                        Laboratorium RPL (Pengembangan Perangkat Lunak dan Gim) di SMKN 4 Tasikmalaya merupakan fasilitas praktik bagi siswa jurusan PPLG yang dilengkapi komputer dengan spesifikasi tinggi untuk pemrograman, desain UI/UX, serta pengembangan aplikasi maupun game (Lab 1 - Lab 4).
                     </p>
                 </article>
 
@@ -321,7 +329,7 @@
                 <article class="info-card">
                     <div class="card-img-box">
                         <!-- Ganti src dengan lokasi file foto Guru PPLG Anda -->
-                        <img src="guruu.jpg" alt="">
+                        <img src="{{ asset('images/guruu.jpg') }}" alt="" width="200">
                     </div>
                     <p class="card-desc">
                         SMKN 4 Tasikmalaya memiliki guru PPLG yang berpengalaman di bidang Rekayasa Perangkat Lunak, pemrograman, dan pengembangan teknologi informasi untuk membimbing siswa menjadi tenaga profesional yang kompeten dan siap kerja.
@@ -332,10 +340,10 @@
                 <article class="info-card">
                     <div class="card-img-box">
                         <!-- Ganti src dengan lokasi file foto Sekolah/Siswa Anda -->
-                        <img src="murid.jpg" alt="">
+                        <img src="{{ asset('images/murid.jpg') }}" alt="" width="200">
                     </div>
                     <p class="card-desc">
-                        Kami SMKN 4 Tasikmalaya mempunyai 1480 siswa-siswi.
+                        Kami SMKN 4 Tasikmalaya mempunyai 1500+ siswa-siswi.
                     </p>
                 </article>
             </section>
@@ -343,5 +351,9 @@
         </main>
     </div>
 
+    
+    <footer class="footer">
+        <p>&copy; 2026 PPLG XI - SMKN 4 Tasikmalaya. All rights reserved.</p>
+    </footer>
 </body>
 </html>
